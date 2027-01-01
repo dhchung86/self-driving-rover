@@ -78,6 +78,7 @@ run the automated checks with `python -m unittest`.
 
 ## Known limits
 
+- It is not bump-free. In busy simulated traffic, someone was bumped in 1 three-minute drive of 96.
 - The simulated camera has no blur or lens distortion, and wide-angle lenses do distort.
 - The scene network has only seen simulated pictures. It needs retraining on labelled photos from the
   real camera before it can be trusted on a real rover. Its people are simple toy figures.
@@ -91,8 +92,7 @@ run the automated checks with `python -m unittest`.
 - The sign network has only seen pictures made by the simulator, which are clean and simple.
   It must be retrained on photos from the real camera before it can be trusted on a real rover.
 - It expects a wide-angle camera (102 degrees across). With a standard one,
-  more people were bumped. [RESULTS_CAMERA.md](RESULTS_CAMERA.md) has the comparison.
-- It is not bump-free. In busy simulated traffic, someone was bumped in 1 drive of 96. For a standard one (66 degrees), set
+  more people were bumped. [RESULTS_CAMERA.md](RESULTS_CAMERA.md) has the comparison. To use a standard one (66 degrees), set
   `LENS` to `"standard"` in `rover/config.py`. It then loses sight of people close by and to one side.
 - The simulator only places signs where the camera can read them.
 - It hasn't been tested on red signs that look very similar, such as "no entry".
