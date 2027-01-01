@@ -1,0 +1,3 @@
+numpy
+adafruit-circuitpython-motorkit
+# The camera library, picamera2, comes with Raspberry Pi OS.
