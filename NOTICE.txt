@@ -1,0 +1,6 @@
+The files in py/ run Python inside the browser. They are from Pyodide
+(https://github.com/pyodide/pyodide, Mozilla Public License 2.0) and CPython's
+standard library (https://docs.python.org/3/license.html, PSF License).
+library.json holds that standard library as plain text.
+
+Everything else is from https://github.com/dhchung86/self-driving-rover
