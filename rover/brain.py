@@ -37,6 +37,7 @@ class Brain:
         self.blocked_time = self.wait_start = -9.0
         self.memory = scene.Memory()
         self.last_step = None
+        self.close_time = -9.0             # when something was last right in front
         self.asked = (0.0, 0.0)            # speed and turn we last asked for
         self.reader = SignReader()
         self.signs = []                    # latest look: (sureness, metres, box)
@@ -119,6 +120,12 @@ class Brain:
         else:
             speed = turn = 0.0
         speed = self._slow_for_obstacle(speed, distance)
+        # The camera can't see the floor just in front of the bumper, and the distance sensor
+        # has a narrow beam. Someone who has just left the beam may still be in the way.
+        if distance is not None and distance < cfg.STOP_DISTANCE:
+            self.close_time = now
+        if self.mode == self.LINE and now - self.close_time < cfg.CLOSE_WAIT:
+            speed = 0.0
         if self.mode == self.LINE:
             self.waiting = speed == 0.0 and self.stop_until is None
             if speed == 0.0:

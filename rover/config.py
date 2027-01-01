@@ -34,6 +34,7 @@ CAR_STOP = 0.52          # the same for a car or cone in our lane
 REMEMBER = 6.0           # seconds to remember a person who has left the picture
 TOP_SPEED = 0.62         # metres a second at full power, measured on the real rover
 PATIENCE = 7.0           # after this long, go if the person is only standing by the road
+CLOSE_WAIT = 2.5         # seconds to wait after something right in front has moved aside
 WAIT_CLEAR = 1.0         # seconds the way must be clear before setting off again
 
 # --- Stop signs -----------------------------------------------------------------

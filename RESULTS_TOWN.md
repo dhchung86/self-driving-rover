@@ -11,9 +11,9 @@
 
 | 60 minutes in busy traffic, in all four kinds of light | Neural network | Classic method |
 |---|---|---|
-| People bumped | 0 | 12 |
+| People bumped | 0 | 26 |
 | Cars bumped | 0 | 44 |
-| Laps driven | 21 | 8 |
+| Laps driven | 21 | 9 |
 | Times it gave up | 0 | 5 |
 
 | Someone runs out without looking | Neural network | Classic method |

@@ -58,7 +58,7 @@ def obstacle(seed):
     gap = s.closest
     s.world.obstacles.clear()
     before = s.world.trail
-    run(s, 3)
+    run(s, 5)                        # it waits a few seconds to be sure
     return stopped, gap, s.world.trail - before > 0.3
 
 
@@ -120,7 +120,7 @@ def report(runs):
     gaps = [100 * o[1] for o in obs]
     lines.append("| Stop for an obstacle | %d of %d, leaving %.0f to %.0f cm |" % (
         sum(o[0] for o in obs), runs, min(gaps), max(gaps)))
-    lines.append("| Carry on once it's gone | %d of %d |" % (sum(o[2] for o in obs), runs))
+    lines.append("| Carry on within 5 seconds of it going | %d of %d |" % (sum(o[2] for o in obs), runs))
     res = [sign(i, STOP) for i in seeds]
     good = [x for x in res if x[0]]
     lines.append("| Stop at a stop sign, then go | %d of %d, %.0f to %.0f cm before it |" % (

@@ -12,7 +12,7 @@
 | Finish a lap, faded tape | 20 of 20, average 31 s, never more than 4.1 cm from the middle |
 | Finish a lap, tape with a gap | 20 of 20, average 31 s, never more than 4.1 cm from the middle |
 | Stop for an obstacle | 20 of 20, leaving 21 to 26 cm |
-| Carry on once it's gone | 20 of 20 |
+| Carry on within 5 seconds of it going | 20 of 20 |
 | Stop at a stop sign, then go | 20 of 20, 37 to 46 cm before it |
 | Wrongly stop for a red ball, red box or yield sign | 0 of 60 |
 | Wi-Fi drops | power off in 20 of 20, slowest 0.50 s |

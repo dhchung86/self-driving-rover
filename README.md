@@ -1,5 +1,7 @@
 # Self-driving rover
 
+**[Drive it in your browser](https://dhchung86.github.io/self-driving-rover/)** (nothing to install)
+
 Python driving code for a small 3D-printed rover, and a simulator to test it in.
 The rover drives around a small town with its camera. A neural network finds its lane, cars,
 people and cones. It gives way to people and oncoming cars, stops for stop signs, can be
@@ -40,6 +42,7 @@ it still runs, but uses the classic method in place of the neural network.
 | `train/train_scene.py` | Trains the scene network (needs numpy and PyTorch) and scores it in `train/SCENE_RESULTS.md` |
 | `train/train_signs.py` | Trains the sign network (needs numpy) and scores it in `train/SIGN_RESULTS.md` |
 | `sim/evaluate.py` | Scores the driving on the small tracks |
+| `sim/evaluate_camera.py` | Compares a wide-angle camera with a standard one |
 | `sim/evaluate_town.py` | Scores the driving in town, neural network against classic method |
 
 The simulator and the rover run the same code in `rover/`. Only `real.py` is for the rover alone.
@@ -87,8 +90,9 @@ run the automated checks with `python -m unittest`.
 - It doesn't overtake. It waits for an obstacle to go.
 - The sign network has only seen pictures made by the simulator, which are clean and simple.
   It must be retrained on photos from the real camera before it can be trusted on a real rover.
-- It expects a wide-angle camera (102 degrees across). In 96 simulated minutes of traffic it bumped
-  nobody, against 14 bumps, in 2 runs of 32, with a standard camera. For a standard one (66 degrees), set
+- It expects a wide-angle camera (102 degrees across). With a standard one,
+  more people were bumped. [RESULTS_CAMERA.md](RESULTS_CAMERA.md) has the comparison.
+- It is not bump-free. In busy simulated traffic, someone was bumped in 1 drive of 96. For a standard one (66 degrees), set
   `LENS` to `"standard"` in `rover/config.py`. It then loses sight of people close by and to one side.
 - The simulator only places signs where the camera can read them.
 - It hasn't been tested on red signs that look very similar, such as "no entry".

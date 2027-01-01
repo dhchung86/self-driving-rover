@@ -174,6 +174,10 @@ class Town(unittest.TestCase):
         for seed in range(4):
             self.assertFalse(runs_out((seed, 1.0, "network"))[2], "seed %d" % seed)
 
+    def test_lets_people_right_in_front_get_clear(self):
+        for seed, light in ((57, "shadows"), (66, "glare")):      # it once bumped someone here
+            self.assertEqual(traffic((seed, light, "network"))[1], 0, "seed %d" % seed)
+
     def test_both_cameras_and_both_ways_of_seeing_run(self):
         for lens in ("wide", "standard"):
             for eyes in ("network", "classic"):
